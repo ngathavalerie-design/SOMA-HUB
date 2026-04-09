@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOMA HUB · Africa's Premier Tech Learning Platform</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #fafbfc; color: #1a1e24; line-height: 1.6; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Navigation */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #0a0e14; text-decoration: none; }
+    .logo span { color: #2563eb; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: #374151; font-weight: 500; font-size: 0.95rem; cursor: pointer; }
+    .nav-links a:hover { color: #2563eb; }
+    .btn { padding: 0.75rem 1.8rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; font-size: 0.9rem; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: #2563eb; color: white; box-shadow: 0 8px 20px rgba(37,99,235,0.2); }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid #2563eb; color: #2563eb; background: transparent; }
+    .btn-outline:hover { background: #2563eb; color: white; }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: #0a0e14; cursor: pointer; }
+
+    /* Hero */
+    .hero { padding: 5rem 0 6rem; background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%); border-bottom: 1px solid #e5e7eb; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563eb; padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; color: #0a0e14; margin-bottom: 1.5rem; }
+    .hero-highlight { color: #2563eb; border-bottom: 3px solid rgba(37,99,235,0.3); }
+    .hero p { font-size: 1.15rem; color: #4b5563; margin-bottom: 2.5rem; max-width: 90%; }
+    .hero-cta { display: flex; gap: 1.2rem; }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; }
+    .stat-item h3 { font-size: 1.8rem; font-weight: 700; }
+    .hero-image { background: url('https://images.pexels.com/photos/1181715/pexels-photo-1181715.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); background-size: cover; background-position: center; border-radius: 24px; height: 450px; box-shadow: 0 30px 40px -20px rgba(0,0,0,0.15); }
+
+    /* Partners */
+    .partners { padding: 2.5rem 0; border-bottom: 1px solid #e5e7eb; background: white; }
+    .partner-logos { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; opacity: 0.7; }
+    .partner-logos i { font-size: 2rem; color: #4b5563; }
+
+    /* Sections */
+    .section { padding: 5rem 0; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 { font-size: 2.5rem; font-weight: 700; color: #0a0e14; margin-bottom: 1rem; }
+    .section-header p { color: #6b7280; font-size: 1.1rem; }
+
+    /* Stats Dashboard */
+    .stats-dashboard { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    .stat-card { background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #f0f0f0; }
+    .stat-card i { font-size: 2rem; color: #2563eb; margin-bottom: 1rem; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; }
+
+    /* Courses Grid */
+    .courses-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .course-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; transition: transform 0.3s; }
+    .course-card:hover { transform: translateY(-8px); }
+    .course-image { height: 180px; background-size: cover; background-position: center; }
+    .course-content { padding: 1.8rem; }
+    .course-category { color: #2563eb; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .course-title { font-size: 1.4rem; font-weight: 700; margin: 0.5rem 0; }
+    .course-meta { display: flex; gap: 1rem; color: #6b7280; font-size: 0.85rem; margin-bottom: 1rem; }
+    .course-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 1rem; }
+    .price { font-weight: 700; font-size: 1.3rem; }
+    .old-price { text-decoration: line-through; color: #9ca3af; font-size: 0.9rem; margin-left: 0.5rem; }
+
+    /* Learning Paths */
+    .paths-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+    .path-card { background: white; border-radius: 20px; padding: 2rem; border: 1px solid #f0f0f0; transition: all 0.3s; }
+    .path-card:hover { border-color: #2563eb; box-shadow: 0 10px 20px -5px rgba(37,99,235,0.1); }
+    .path-header { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .path-icon { width: 70px; height: 70px; background: #eff6ff; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #2563eb; font-size: 2rem; flex-shrink: 0; }
+    .path-info h4 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .progress-bar { height: 6px; background: #e5e7eb; border-radius: 10px; margin: 0.5rem 0 1rem; }
+    .progress-fill { height: 6px; background: #2563eb; border-radius: 10px; }
+
+    /* Categories */
+    .categories-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .category-card { background: white; padding: 2rem 1.5rem; border-radius: 20px; text-align: center; border: 1px solid #f0f0f0; text-decoration: none; color: inherit; cursor: pointer; transition: all 0.2s; }
+    .category-card:hover { border-color: #2563eb; box-shadow: 0 10px 25px -5px rgba(37,99,235,0.1); }
+    .category-card.active { border-color: #2563eb; background: #eff6ff; }
+    .category-icon { width: 60px; height: 60px; background: #eff6ff; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; color: #2563eb; font-size: 1.8rem; }
+
+    /* Instructors */
+    .instructors-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .instructor-card { background: white; padding: 2rem; border-radius: 24px; border: 1px solid #f0f0f0; text-align: center; }
+
+    /* Testimonials */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .testimonial-card { background: white; padding: 2rem; border-radius: 24px; border: 1px solid #eef2f6; }
+
+    /* FAQ */
+    .faq-item { background: white; border-radius: 16px; margin-bottom: 1rem; border: 1px solid #e5e7eb; }
+    .faq-question { padding: 1.5rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+    .faq-answer { padding: 0 1.5rem 1.5rem; display: none; }
+    .faq-item.active .faq-answer { display: block; }
+
+    /* Blog */
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .blog-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #f0f0f0; }
+
+    /* Newsletter */
+    .newsletter-box { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border-radius: 32px; padding: 4rem; text-align: center; color: white; }
+    .newsletter-form { display: flex; gap: 1rem; max-width: 500px; margin: 2rem auto 0; }
+    .newsletter-form input { flex:1; padding: 1rem; border-radius: 50px; border: none; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .pricing-card { background: white; border-radius: 24px; padding: 2.5rem 2rem; border: 1px solid #e5e7eb; text-align: center; }
+    .pricing-card.featured { border-color: #2563eb; box-shadow: 0 20px 30px -10px rgba(37,99,235,0.15); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; padding: 3rem; border-radius: 24px; }
+    .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+
+    /* Interactive Tutorial */
+    .tutorial-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; }
+    .language-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .lang-tab { padding: 0.6rem 1.5rem; border: none; background: #f1f5f9; border-radius: 30px; font-weight: 500; cursor: pointer; }
+    .lang-tab.active { background: #2563eb; color: white; }
+    .tutorial-container { display: grid; grid-template-columns: 280px 1fr; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; }
+    .tutorial-sidebar { background: #f8fafc; border-right: 1px solid #e5e7eb; padding: 1.5rem 0; max-height: 600px; overflow-y: auto; }
+    .sidebar-title { padding: 0 1.5rem 1rem; font-weight: 700; border-bottom: 1px solid #e5e7eb; }
+    .lesson-list { list-style: none; }
+    .lesson-item { padding: 0.8rem 1.5rem; cursor: pointer; display: flex; align-items: center; gap: 0.8rem; border-left: 3px solid transparent; }
+    .lesson-item:hover { background: #eff6ff; }
+    .lesson-item.active { background: #eff6ff; color: #2563eb; border-left-color: #2563eb; font-weight: 600; }
+    .tutorial-content { padding: 2rem; }
+    .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .tab-buttons { display: flex; gap: 0.5rem; }
+    .tab-btn { padding: 0.5rem 1.5rem; border: none; background: #f1f5f9; border-radius: 30px; cursor: pointer; }
+    .tab-btn.active { background: #2563eb; color: white; }
+    .notes-content h4 { margin: 1.5rem 0 1rem; }
+    .code-block { background: #1e293b; color: #e2e8f0; padding: 1.2rem; border-radius: 12px; font-family: 'Source Code Pro', monospace; overflow-x: auto; margin: 1.5rem 0; }
+    .code-block .keyword { color: #f472b6; }
+    .code-block .tag { color: #38bdf8; }
+    .code-block .comment { color: #6ee7b7; }
+    .code-block .string { color: #a5d6ff; }
+    .question-card { background: #f8fafc; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid #e5e7eb; }
+    .option { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem; background: white; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 0.5rem; cursor: pointer; }
+    .submit-answer { margin-top: 1rem; padding: 0.8rem 2rem; background: #2563eb; color: white; border: none; border-radius: 40px; font-weight: 600; cursor: pointer; }
+    .feedback { margin-top: 1rem; padding: 0.8rem; border-radius: 8px; }
+    .feedback.correct { background: #d1fae5; color: #065f46; }
+    .feedback.incorrect { background: #fee2e2; color: #991b1b; }
+
+    /* Modals */
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+    .modal-content { background: white; padding: 2.5rem; border-radius: 24px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 1.5rem; right: 1.8rem; font-size: 1.8rem; cursor: pointer; color: #6b7280; }
+
+    /* Footer */
+    footer { background: #0a0e14; color: #e5e7eb; padding: 4rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2rem; }
+    .footer-logo { font-size: 2rem; font-weight: 700; }
+    .footer-logo span { color: #3b82f6; }
+    .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-links a { color: #9ca3af; font-size: 1.3rem; }
+    .footer-links h4 { color: white; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { color: #9ca3af; text-decoration: none; }
+    .copyright { text-align: center; color: #6b7280; padding-top: 2rem; border-top: 1px solid #1f2937; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background: white; padding: 2rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+      .hero-grid, .stats-dashboard, .courses-grid, .paths-grid, .categories-grid, .instructors-grid, .testimonials-grid, .blog-grid, .pricing-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .tutorial-container { grid-template-columns: 1fr; }
+      .tutorial-sidebar { max-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="#" class="logo">SOMA<span>HUB</span></a>
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#courses">Courses</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="#paths">Paths</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-outline" id="signInBtn">Sign In</a>
+    <a class="btn btn-primary" id="getStartedBtn">Get Started</a>
+  </div>
+</nav>
+
+<!-- Hero (same) -->
+<section class="hero"><div class="container hero-grid"><div><div class="hero-badge"><i class="fas fa-bolt"></i> #1 Tech Learning Platform in Africa</div><h1>Master <span class="hero-highlight">HTML, CSS, JS & Python</span> with interactive lessons</h1><p>Read clear notes, study examples, and test your knowledge with practice questions — all in one place.</p><div class="hero-cta"><a href="#tutorial" class="btn btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a><a href="#courses" class="btn btn-outline">Browse Courses</a></div><div class="hero-stats"><div class="stat-item"><h3>15K+</h3><p>Active Learners</p></div><div class="stat-item"><h3>200+</h3><p>Expert Instructors</p></div><div class="stat-item"><h3>94%</h3><p>Career Placement</p></div></div></div><div class="hero-image"></div></div></section>
+<div class="partners"><div class="container partner-logos"><i class="fab fa-google"></i><i class="fab fa-microsoft"></i><i class="fab fa-amazon"></i><i class="fab fa-meta"></i><i class="fab fa-apple"></i><i class="fab fa-ibm"></i><i class="fab fa-andela"></i><i class="fab fa-flutterwave"></i></div></div>
+
+<!-- Stats Dashboard -->
+<section class="section" style="padding-bottom:0;"><div class="container"><div class="stats-dashboard"><div class="stat-card"><i class="fas fa-users"></i><div class="stat-number">15.2K</div><p>Active Students</p></div><div class="stat-card"><i class="fas fa-laptop-code"></i><div class="stat-number">120+</div><p>Courses</p></div><div class="stat-card"><i class="fas fa-briefcase"></i><div class="stat-number">3.2K</div><p>Jobs Landed</p></div><div class="stat-card"><i class="fas fa-star"></i><div class="stat-number">4.9/5</div><p>Student Rating</p></div></div></div></section>
+
+<!-- Featured Courses -->
+<section id="courses" class="section"><div class="container"><div class="section-header"><h2>Featured Courses</h2><p>Start learning with our most popular, career‑focused courses</p></div><div class="courses-grid" id="featuredCoursesContainer"></div></div></section>
+
+<!-- Learning Paths (Interactive) -->
+<section id="paths" class="section" style="background:#f8fafc;"><div class="container"><div class="section-header"><h2>Structured Learning Paths</h2><p>Curated curricula designed by industry experts — click "View Curriculum" for full details</p></div><div class="paths-grid" id="pathsGrid"></div></div></section>
+
+<!-- Interactive Tutorial (Enhanced) -->
+<section id="tutorial" class="section"><div class="container"><div class="section-header"><h2>📘 Interactive Tutorial — Learn by Doing</h2><p>Select a language, read the notes, and test yourself with exercises.</p></div><div class="tutorial-header"><div class="language-tabs" id="languageTabs"><button class="lang-tab active" data-lang="html">HTML</button><button class="lang-tab" data-lang="css">CSS</button><button class="lang-tab" data-lang="js">JavaScript</button><button class="lang-tab" data-lang="python">Python</button></div></div><div class="tutorial-container"><div class="tutorial-sidebar" id="tutorialSidebar"><div class="sidebar-title" id="sidebarTitle">HTML Tutorial</div><ul class="lesson-list" id="lessonList"></ul></div><div class="tutorial-content"><div class="content-header"><h3 id="lessonTitle">Introduction</h3><div class="tab-buttons"><button class="tab-btn active" data-tab="notes">📝 Notes</button><button class="tab-btn" data-tab="exercises">❓ Exercises</button></div></div><div id="notesPanel" class="notes-content"></div><div id="exercisesPanel" class="exercise-container" style="display:none;"></div></div></div></div></section>
+
+<!-- Categories (Interactive Filter) -->
+<section class="section"><div class="container"><div class="section-header"><h2>Explore Topics</h2><p>Click a category to see related courses</p></div><div class="categories-grid" id="categoriesGrid"></div><div id="filteredCoursesMessage" style="text-align:center; margin-top:2rem;"></div></div></section>
+
+<!-- Instructors, Testimonials, Pricing, FAQ, Blog, Newsletter, Contact, Footer (condensed but same) -->
+<section class="section" style="background:#fafbfc;"><div class="container"><div class="section-header"><h2>Learn from Industry Experts</h2></div><div class="instructors-grid"><div class="instructor-card"><div class="instructor-avatar" style="background-image: url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600');"></div><h4>Dr. Wanjiku Mwangi</h4><div>AI Research @ Google</div></div><div class="instructor-card"><div class="instructor-avatar" style="background-image: url('https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600');"></div><h4>James Odhiambo</h4><div>Sr. Architect @ AWS</div></div><div class="instructor-card"><div class="instructor-avatar" style="background-image: url('https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=600');"></div><h4>Priya Sharma</h4><div>Lead Dev @ Microsoft</div></div></div></div></section>
+<section class="testimonials section"><div class="container"><div class="section-header"><h2>Success Stories</h2></div><div class="testimonials-grid"><div class="testimonial-card"><p>"SOMA HUB gave me structure. I landed a full‑stack role in 8 months."</p><div><strong>Amina Yusuf</strong><br>Software Engineer, Cellulant</div></div><div class="testimonial-card"><p>"The mentorship is unmatched. I'm now a cloud engineer earning 5x more."</p><div><strong>Kevin Omondi</strong><br>Cloud Engineer, Safaricom</div></div><div class="testimonial-card"><p>"The Data Science path is world‑class. I'm now confident applying for senior roles."</p><div><strong>Grace Wambui</strong><br>Data Scientist, Twiga Foods</div></div></div></div></section>
+<section id="pricing" class="section"><div class="container"><div class="section-header"><h2>Simple, Affordable Pricing</h2></div><div class="pricing-grid"><div class="pricing-card"><div>Pay As You Go</div><div class="pricing-price">Ksh 2,900</div><a href="#" class="btn btn-outline">Get Started</a></div><div class="pricing-card featured"><div>Monthly Unlimited</div><div class="pricing-price">Ksh 1,950</div><a href="#" class="btn btn-primary">Start Trial</a></div><div class="pricing-card"><div>Annual Saver</div><div class="pricing-price">Ksh 14,900</div><a href="#" class="btn btn-outline">Subscribe</a></div></div></div></section>
+<section class="section" style="background:#f8fafc;"><div class="container"><div class="section-header"><h2>FAQ</h2></div><div class="faq-item"><div class="faq-question">Are courses self‑paced? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, 100% self‑paced with lifetime access.</div></div><div class="faq-item"><div class="faq-question">Do I get a certificate? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, every course includes a verified certificate.</div></div></div></section>
+<section class="section"><div class="container"><div class="section-header"><h2>Latest from Our Blog</h2></div><div class="blog-grid"><div class="blog-card"><div class="blog-image" style="background-image: url('https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=600'); height:180px;"></div><div class="blog-content"><h4>How to Land Your First Tech Job</h4></div></div><div class="blog-card"><div class="blog-image" style="background-image: url('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600'); height:180px;"></div><div class="blog-content"><h4>Building a Standout Portfolio</h4></div></div><div class="blog-card"><div class="blog-image" style="background-image: url('https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600'); height:180px;"></div><div class="blog-content"><h4>Top 5 Languages for 2026</h4></div></div></div></div></section>
+<section class="section"><div class="container"><div class="newsletter-box"><h2>Stay Ahead in Tech</h2><form class="newsletter-form"><input type="email" placeholder="Your email" required><button class="btn btn-primary" style="background:white; color:#2563eb;">Subscribe</button></form></div></div></section>
+<section id="contact" class="section"><div class="container"><div class="section-header"><h2>Get in Touch</h2></div><div class="contact-grid"><div><h3>Contact Information</h3><div class="contact-detail"><i class="fas fa-phone-alt"></i><div><strong>Phone</strong><br>0700 884 656<br>+254 111 974 198</div></div><div class="contact-detail"><i class="fas fa-envelope"></i><div><strong>Email</strong><br>somahub630@gmail.com</div></div></div><div><form><input type="text" placeholder="Name"><input type="email" placeholder="Email"><textarea rows="3" placeholder="Message"></textarea><button class="btn btn-primary">Send Message</button></form></div></div></div></section>
+<footer><div class="container"><div class="footer-grid"><div><div class="footer-logo">SOMA<span>HUB</span></div><p>Empowering Africa's tech talent.</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div><div class="footer-links"><h4>Learn</h4><ul><li><a href="#">Courses</a></li><li><a href="#">Tutorials</a></li></ul></div><div class="footer-links"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-links"><h4>Support</h4><ul><li><a href="#">Help</a></li><li><a href="#">Contact</a></li></ul></div><div class="footer-links"><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div></div><div class="copyright">© 2026 SOMA HUB. Made with <i class="fas fa-heart" style="color:#ef4444;"></i> for Africa.</div></div></footer>
+
+<!-- Curriculum Modal -->
+<div class="modal" id="curriculumModal"><div class="modal-content"><span class="modal-close" id="closeCurriculumModal">&times;</span><h2 id="curriculumTitle"></h2><div id="curriculumContent"></div></div></div>
+<!-- Auth Modals -->
+<div class="modal" id="signInModal"><div class="modal-content"><span class="modal-close" id="closeSignIn">&times;</span><h2>Sign In</h2><form><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="btn btn-primary">Sign In</button></form></div></div>
+<div class="modal" id="getStartedModal"><div class="modal-content"><span class="modal-close" id="closeGetStarted">&times;</span><h2>Sign Up</h2><form><input type="text" placeholder="Name"><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="btn btn-primary">Get Started</button></form></div></div>
+
+<script>
+  (function() {
+    // Mobile menu
+    document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) { e.preventDefault(); document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('navLinks').classList.remove('active'); }
+    }));
+
+    // Auth Modals
+    const signInModal = document.getElementById('signInModal'), getStartedModal = document.getElementById('getStartedModal');
+    document.getElementById('signInBtn').addEventListener('click', e => { e.preventDefault(); signInModal.style.display='flex'; });
+    document.getElementById('getStartedBtn').addEventListener('click', e => { e.preventDefault(); getStartedModal.style.display='flex'; });
+    document.getElementById('closeSignIn').addEventListener('click', () => signInModal.style.display='none');
+    document.getElementById('closeGetStarted').addEventListener('click', () => getStartedModal.style.display='none');
+    window.addEventListener('click', e => { if(e.target===signInModal) signInModal.style.display='none'; if(e.target===getStartedModal) getStartedModal.style.display='none'; });
+
+    // FAQ
+    document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('active')));
+
+    // Courses Data (for filtering and display)
+    const allCourses = [
+      { title: 'Complete Web Developer Bootcamp', category: 'web', price: '3,900', old: '9,800', enrolled: '2.4k', rating: 4.9, image: 'https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'Python for Data Science & ML', category: 'data', price: '4,500', old: '12,500', enrolled: '3.1k', rating: 4.8, image: 'https://images.pexels.com/photos/1181403/pexels-photo-1181403.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'AWS Certified Solutions Architect', category: 'cloud', price: '5,200', old: '15,200', enrolled: '1.8k', rating: 4.9, image: 'https://images.pexels.com/photos/1181673/pexels-photo-1181673.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'Flutter Mobile Development', category: 'mobile', price: '4,200', old: '11,000', enrolled: '1.2k', rating: 4.7, image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'Cybersecurity Fundamentals', category: 'security', price: '5,800', old: '14,000', enrolled: '900', rating: 4.6, image: 'https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'UI/UX Design Masterclass', category: 'design', price: '3,600', old: '9,200', enrolled: '1.5k', rating: 4.8, image: 'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'SQL & Database Design', category: 'database', price: '3,200', old: '8,500', enrolled: '2.1k', rating: 4.7, image: 'https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { title: 'Machine Learning A-Z', category: 'ai', price: '6,500', old: '18,000', enrolled: '2.8k', rating: 4.9, image: 'https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=600' }
+    ];
+
+    function renderCourses(courses, containerId = 'featuredCoursesContainer') {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      let html = '';
+      courses.slice(0, containerId === 'featuredCoursesContainer' ? 3 : courses.length).forEach(c => {
+        html += `<div class="course-card"><div class="course-image" style="background-image: url('${c.image}');"></div><div class="course-content"><div class="course-category">${c.category}</div><div class="course-title">${c.title}</div><div class="course-meta"><span><i class="far fa-clock"></i> ${c.enrolled} enrolled</span></div><div class="course-footer"><span class="price">Ksh ${c.price} <span class="old-price">${c.old}</span></span><span><i class="fas fa-star" style="color:#fbbf24;"></i> ${c.rating}</span></div></div></div>`;
+      });
+      container.innerHTML = html;
+    }
+    renderCourses(allCourses);
+
+    // Categories Filter
+    const categories = [
+      { id: 'all', name: 'All Courses', icon: 'fa-th' },
+      { id: 'web', name: 'Web Dev', icon: 'fa-code' },
+      { id: 'data', name: 'Data Science', icon: 'fa-chart-line' },
+      { id: 'mobile', name: 'Mobile', icon: 'fa-mobile-alt' },
+      { id: 'cloud', name: 'Cloud', icon: 'fa-cloud' },
+      { id: 'security', name: 'Security', icon: 'fa-shield-alt' },
+      { id: 'ai', name: 'AI/ML', icon: 'fa-robot' },
+      { id: 'database', name: 'Databases', icon: 'fa-database' },
+      { id: 'design', name: 'UI/UX', icon: 'fa-paint-brush' }
+    ];
+    let activeCategory = 'all';
+    const categoriesGrid = document.getElementById('categoriesGrid');
+    function renderCategories() {
+      let html = '';
+      categories.forEach(cat => {
+        html += `<div class="category-card ${activeCategory === cat.id ? 'active' : ''}" data-category="${cat.id}"><div class="category-icon"><i class="fas ${cat.icon}"></i></div><h4>${cat.name}</h4><p>${cat.id === 'all' ? allCourses.length : allCourses.filter(c => c.category === cat.id).length} courses</p></div>`;
+      });
+      categoriesGrid.innerHTML = html;
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+          activeCategory = card.dataset.category;
+          renderCategories();
+          const filtered = activeCategory === 'all' ? allCourses : allCourses.filter(c => c.category === activeCategory);
+          renderCourses(filtered, 'featuredCoursesContainer');
+          const msg = document.getElementById('filteredCoursesMessage');
+          msg.innerHTML = filtered.length ? `<p>Showing ${filtered.length} courses in ${categories.find(c=>c.id===activeCategory).name}</p>` : '<p>No courses found. Try another category.</p>';
+        });
+      });
+    }
+    renderCategories();
+
+    // Learning Paths (same data)
+    const pathsData = [
+      { id: 'fullstack', icon: 'fa-code', title: 'Full-Stack Developer', desc: 'HTML, CSS, JS, React, Node.js', progress: 75, modules: [ { name: 'Web Fundamentals', lessons: ['HTML5','CSS3','Responsive'] }, { name: 'JavaScript', lessons: ['ES6','DOM','Async'] }, { name: 'React', lessons: ['Components','Hooks','Router'] }, { name: 'Node.js', lessons: ['Express','APIs','Auth'] }, { name: 'Databases', lessons: ['MongoDB','SQL'] } ] },
+      { id: 'datascience', icon: 'fa-chart-line', title: 'Data Scientist', desc: 'Python, SQL, ML, TensorFlow', progress: 82, modules: [ { name: 'Python', lessons: ['NumPy','Pandas'] }, { name: 'Statistics', lessons: ['Probability','Inference'] }, { name: 'SQL', lessons: ['Queries','Joins'] }, { name: 'ML', lessons: ['Supervised','Unsupervised'] } ] },
+      { id: 'cloud', icon: 'fa-cloud', title: 'Cloud Architect', desc: 'AWS, Docker, Kubernetes', progress: 90, modules: [ { name: 'AWS Core', lessons: ['EC2','S3','IAM'] }, { name: 'Containers', lessons: ['Docker','K8s'] }, { name: 'IaC', lessons: ['Terraform'] } ] },
+      { id: 'mobile', icon: 'fa-mobile-alt', title: 'Mobile Developer', desc: 'Flutter, Dart, Firebase', progress: 68, modules: [ { name: 'Dart', lessons: ['Basics','OOP'] }, { name: 'Flutter UI', lessons: ['Widgets','State'] }, { name: 'Backend', lessons: ['Firebase'] } ] }
+    ];
+    const pathsGrid = document.getElementById('pathsGrid');
+    function renderPaths() {
+      let html = '';
+      pathsData.forEach(path => {
+        html += `<div class="path-card"><div class="path-header"><div class="path-icon"><i class="fas ${path.icon}"></i></div><div class="path-info"><h4>${path.title}</h4><p>${path.desc}</p></div></div><div class="progress-bar"><div class="progress-fill" style="width:${path.progress}%"></div></div><div class="path-footer"><span><i class="fas fa-clock"></i> ${path.modules.length} modules</span><button class="btn btn-outline btn-sm view-curriculum" data-path="${path.id}">View Curriculum</button></div></div>`;
+      });
+      pathsGrid.innerHTML = html;
+    }
+    renderPaths();
+
+    // Curriculum Modal
+    const curriculumModal = document.getElementById('curriculumModal');
+    const curriculumTitle = document.getElementById('curriculumTitle');
+    const curriculumContent = document.getElementById('curriculumContent');
+    document.addEventListener('click', e => {
+      if (e.target.closest('.view-curriculum')) {
+        const btn = e.target.closest('.view-curriculum');
+        const path = pathsData.find(p => p.id === btn.dataset.path);
+        if (path) {
+          curriculumTitle.textContent = path.title + ' Curriculum';
+          let content = '';
+          path.modules.forEach(mod => { content += `<div class="curriculum-module"><div class="module-title">${mod.name}</div><ul class="module-lessons">`; mod.lessons.forEach(l => content += `<li><i class="fas fa-check-circle"></i> ${l}</li>`); content += `</ul></div>`; });
+          curriculumContent.innerHTML = content;
+          curriculumModal.style.display = 'flex';
+        }
+      }
+    });
+    document.getElementById('closeCurriculumModal').addEventListener('click', () => curriculumModal.style.display = 'none');
+    window.addEventListener('click', e => { if(e.target === curriculumModal) curriculumModal.style.display = 'none'; });
+
+    // ========== ENHANCED TUTORIAL DATA ==========
+    const tutorialData = {
+      html: {
+        title: 'HTML Tutorial',
+        lessons: {
+          intro: { title: 'Introduction', notes: '<h4>What is HTML?</h4><p>HTML is the standard markup language for Web pages.</p><div class="code-block"><span class="tag">&lt;!DOCTYPE html&gt;</span><br><span class="tag">&lt;html&gt;</span><br><span class="tag">&lt;body&gt;</span><br><span class="tag">&lt;h1&gt;</span>Hello<span class="tag">&lt;/h1&gt;</span><br><span class="tag">&lt;/body&gt;</span><br><span class="tag">&lt;/html&gt;</span></div>', exercises:[{q:'What does HTML stand for?', opts:['Hyper Text Markup Language','Home Tool Markup Language','Hyperlinks and Text Markup Language'], ans:0}] },
+          elements: { title: 'Elements', notes: '<h4>HTML Elements</h4><p>An element is defined by a start tag, content, and end tag.</p><div class="code-block"><span class="tag">&lt;p&gt;</span>Paragraph<span class="tag">&lt;/p&gt;</span></div>', exercises:[{q:'Which is a valid element?', opts:['&lt;p&gt;','&lt;para&gt;','&lt;pg&gt;'], ans:0}] },
+          attributes: { title: 'Attributes', notes: '<h4>Attributes</h4><p>Attributes provide additional info.</p><div class="code-block"><span class="tag">&lt;a <span style="color:#fbbf24">href</span>=<span class="string">"url"</span>&gt;</span>Link<span class="tag">&lt;/a&gt;</span></div>', exercises:[{q:'Which attribute specifies link destination?', opts:['href','src','link'], ans:0}] },
+          headings: { title: 'Headings', notes: '<h4>Headings</h4><p>Use &lt;h1&gt; to &lt;h6&gt;.</p><div class="code-block"><span class="tag">&lt;h1&gt;</span>Main<span class="tag">&lt;/h1&gt;</span></div>', exercises:[{q:'Most important heading?', opts:['h1','h6','head'], ans:0}] },
+          paragraphs: { title: 'Paragraphs', notes: '<h4>Paragraphs</h4><p>&lt;p&gt; defines a paragraph.</p><div class="code-block"><span class="tag">&lt;p&gt;</span>Text<span class="tag">&lt;/p&gt;</span></div>', exercises:[{q:'Which tag for paragraph?', opts:['&lt;p&gt;','&lt;para&gt;','&lt;pg&gt;'], ans:0}] },
+          formatting: { title: 'Formatting', notes: '<h4>Text Formatting</h4><p><code>&lt;b&gt;</code> bold, <code>&lt;i&gt;</code> italic.</p><div class="code-block"><span class="tag">&lt;b&gt;</span>Bold<span class="tag">&lt;/b&gt;</span></div>', exercises:[{q:'Which tag makes text bold?', opts:['&lt;b&gt;','&lt;strong&gt;','Both'], ans:2}] },
+          links: { title: 'Links', notes: '<h4>Hyperlinks</h4><p><code>&lt;a href="url"&gt;</code></p><div class="code-block"><span class="tag">&lt;a <span style="color:#fbbf24">href</span>=<span class="string">"https://somahub.africa"</span>&gt;</span>Visit<span class="tag">&lt;/a&gt;</span></div>', exercises:[{q:'Correct link syntax?', opts:['&lt;a url="..."&gt;','&lt;a href="..."&gt;','&lt;link&gt;'], ans:1}] },
+          images: { title: 'Images', notes: '<h4>Images</h4><p><code>&lt;img src="..." alt="..."&gt;</code></p><div class="code-block"><span class="tag">&lt;img <span style="color:#fbbf24">src</span>=<span class="string">"pic.jpg"</span> <span style="color:#fbbf24">alt</span>=<span class="string">"Description"</span>&gt;</span></div>', exercises:[{q:'Which attribute is required for accessibility?', opts:['src','alt','title'], ans:1}] },
+          tables: { title: 'Tables', notes: '<h4>Tables</h4><p><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code></p><div class="code-block"><span class="tag">&lt;table&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Cell<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span><br><span class="tag">&lt;/table&gt;</span></div>', exercises:[{q:'Which tag defines a table row?', opts:['&lt;tr&gt;','&lt;td&gt;','&lt;th&gt;'], ans:0}] },
+          lists: { title: 'Lists', notes: '<h4>Lists</h4><p>Unordered <code>&lt;ul&gt;</code>, ordered <code>&lt;ol&gt;</code>.</p><div class="code-block"><span class="tag">&lt;ul&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Item<span class="tag">&lt;/li&gt;</span><br><span class="tag">&lt;/ul&gt;</span></div>', exercises:[{q:'Which creates a bulleted list?', opts:['&lt;ul&gt;','&lt;ol&gt;','&lt;list&gt;'], ans:0}] },
+          forms: { title: 'Forms', notes: '<h4>Forms</h4><p><code>&lt;form&gt;</code> with inputs.</p><div class="code-block"><span class="tag">&lt;form&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;input <span style="color:#fbbf24">type</span>=<span class="string">"text"</span>&gt;</span><br><span class="tag">&lt;/form&gt;</span></div>', exercises:[{q:'Which input type for email?', opts:['email','text','mail'], ans:0}] }
+        }
+      },
+      css: {
+        title: 'CSS Tutorial',
+        lessons: {
+          intro: { title: 'Introduction', notes: '<h4>What is CSS?</h4><p>Cascading Style Sheets.</p><div class="code-block"><span class="tag">body</span> { <span class="keyword">background-color:</span> lightblue; }</div>', exercises:[{q:'CSS stands for?', opts:['Cascading Style Sheets','Colorful Style Sheets','Computer Style Sheets'], ans:0}] },
+          syntax: { title: 'Syntax', notes: '<h4>CSS Syntax</h4><p>selector { property: value; }</p><div class="code-block"><span class="tag">h1</span> { <span class="keyword">color:</span> red; }</div>', exercises:[{q:'Correct syntax?', opts:['h1 {color:red;}','h1 = {color:red;}','h1:color=red;'], ans:0}] },
+          selectors: { title: 'Selectors', notes: '<h4>Selectors</h4><p>Element, class (.), id (#).</p><div class="code-block"><span class="tag">.intro</span> { <span class="keyword">font-size:</span> 20px; }</div>', exercises:[{q:'Class selector starts with?', opts:['.','#','*'], ans:0}] },
+          colors: { title: 'Colors', notes: '<h4>Colors</h4><p>Names, HEX, RGB.</p><div class="code-block"><span class="tag">p</span> { <span class="keyword">color:</span> #ff0000; }</div>', exercises:[{q:'Which is a valid HEX color?', opts:['#ff0000','red','rgb(255,0,0)'], ans:0}] },
+          backgrounds: { title: 'Backgrounds', notes: '<h4>Background</h4><p>background-color, background-image.</p><div class="code-block"><span class="tag">body</span> { <span class="keyword">background-image:</span> <span class="keyword">url</span>(<span class="string">"bg.jpg"</span>); }</div>', exercises:[{q:'Property for background image?', opts:['background-image','bg-image','image'], ans:0}] },
+          boxModel: { title: 'Box Model', notes: '<h4>Box Model</h4><p>Margin, Border, Padding, Content.</p><div class="code-block"><span class="tag">div</span> { <span class="keyword">margin:</span> 10px; <span class="keyword">padding:</span> 5px; }</div>', exercises:[{q:'Space outside border?', opts:['margin','padding','border'], ans:0}] },
+          flexbox: { title: 'Flexbox', notes: '<h4>Flexbox</h4><p>display: flex;</p><div class="code-block"><span class="tag">.container</span> { <span class="keyword">display:</span> flex; }</div>', exercises:[{q:'Which property enables flex?', opts:['display: flex','flex: true','flexbox: on'], ans:0}] },
+          grid: { title: 'Grid', notes: '<h4>CSS Grid</h4><p>display: grid;</p><div class="code-block"><span class="tag">.grid</span> { <span class="keyword">display:</span> grid; }</div>', exercises:[{q:'Enable grid layout?', opts:['display: grid','grid: true','layout: grid'], ans:0}] },
+          responsive: { title: 'Responsive', notes: '<h4>Media Queries</h4><p>@media screen and (max-width: 600px) { }</p>', exercises:[{q:'Which rule applies styles conditionally?', opts:['@media','@screen','@responsive'], ans:0}] }
+        }
+      },
+      js: {
+        title: 'JavaScript Tutorial',
+        lessons: {
+          intro: { title: 'Introduction', notes: '<h4>JavaScript</h4><p>Programming language of the Web.</p><div class="code-block"><span class="keyword">console.log</span>(<span class="string">"Hello"</span>);</div>', exercises:[{q:'Output to console?', opts:['console.log()','print()','echo()'], ans:0}] },
+          variables: { title: 'Variables', notes: '<h4>Variables</h4><p>let, const.</p><div class="code-block"><span class="keyword">let</span> x = <span class="number">5</span>;</div>', exercises:[{q:'Block-scoped variable?', opts:['let','var','const'], ans:0}] },
+          datatypes: { title: 'Data Types', notes: '<h4>Data Types</h4><p>String, Number, Boolean, Object, etc.</p>', exercises:[{q:'Type of "hello"?', opts:['string','text','char'], ans:0}] },
+          functions: { title: 'Functions', notes: '<h4>Functions</h4><p>function myFunc() { }</p><div class="code-block"><span class="keyword">function</span> <span class="function">greet</span>() { <span class="keyword">return</span> <span class="string">"Hi"</span>; }</div>', exercises:[{q:'Correct function definition?', opts:['function f() {}','def f():','func f() {}'], ans:0}] },
+          events: { title: 'Events', notes: '<h4>Events</h4><p>onclick, onload.</p><div class="code-block"><span class="tag">&lt;button <span style="color:#fbbf24">onclick</span>=<span class="string">"alert(\'Hi\')"</span>&gt;</span>Click<span class="tag">&lt;/button&gt;</span></div>', exercises:[{q:'Event for button click?', opts:['onclick','onpress','onpush'], ans:0}] },
+          dom: { title: 'DOM Manipulation', notes: '<h4>DOM</h4><p>document.getElementById()</p>', exercises:[{q:'Get element by id?', opts:['getElementById','querySelector','getElementsByClassName'], ans:0}] },
+          arrays: { title: 'Arrays', notes: '<h4>Arrays</h4><p>let arr = [1,2,3];</p>', exercises:[{q:'Array method to add item?', opts:['push()','add()','append()'], ans:0}] },
+          objects: { title: 'Objects', notes: '<h4>Objects</h4><p>let obj = {key: value};</p>', exercises:[{q:'Access object property?', opts:['obj.key','obj->key','obj::key'], ans:0}] },
+          es6: { title: 'ES6+', notes: '<h4>Modern JS</h4><p>Arrow functions, template literals.</p><div class="code-block"><span class="keyword">const</span> add = (a,b) => a+b;</div>', exercises:[{q:'Arrow function syntax?', opts:['() => {}','() -> {}','() ==> {}'], ans:0}] }
+        }
+      },
+      python: {
+        title: 'Python Tutorial',
+        lessons: {
+          intro: { title: 'Introduction', notes: '<h4>Python</h4><p>High-level, interpreted.</p><div class="code-block"><span class="keyword">print</span>(<span class="string">"Hello"</span>)</div>', exercises:[{q:'Print function?', opts:['print()','console.log()','echo()'], ans:0}] },
+          variables: { title: 'Variables', notes: '<h4>Variables</h4><p>No declaration keyword.</p><div class="code-block">x = <span class="number">5</span></div>', exercises:[{q:'Assign value?', opts:['x = 5','int x = 5','var x = 5'], ans:0}] },
+          datatypes: { title: 'Data Types', notes: '<h4>Types</h4><p>int, float, str, bool.</p>', exercises:[{q:'Type of 3.14?', opts:['float','int','decimal'], ans:0}] },
+          strings: { title: 'Strings', notes: '<h4>Strings</h4><p>Text data.</p><div class="code-block">name = <span class="string">"Alice"</span></div>', exercises:[{q:'String concatenation?', opts:['"a"+"b"','"a".concat("b")','"a" & "b"'], ans:0}] },
+          lists: { title: 'Lists', notes: '<h4>Lists</h4><p>Ordered, mutable.</p><div class="code-block">fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>]</div>', exercises:[{q:'Add item to list?', opts:['append()','add()','push()'], ans:0}] },
+          tuples: { title: 'Tuples', notes: '<h4>Tuples</h4><p>Ordered, immutable.</p><div class="code-block">point = (<span class="number">10</span>, <span class="number">20</span>)</div>', exercises:[{q:'Tuple vs List?', opts:['Tuple immutable','List immutable','Both mutable'], ans:0}] },
+          dictionaries: { title: 'Dictionaries', notes: '<h4>Dict</h4><p>Key-value pairs.</p><div class="code-block">person = {<span class="string">"name"</span>: <span class="string">"John"</span>}</div>', exercises:[{q:'Access value?', opts:['person["name"]','person.name','person->name'], ans:0}] },
+          functions: { title: 'Functions', notes: '<h4>Functions</h4><p>def func():</p><div class="code-block"><span class="keyword">def</span> <span class="function">greet</span>():<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Hi"</span></div>', exercises:[{q:'Define function?', opts:['def f():','function f():','func f():'], ans:0}] },
+          loops: { title: 'Loops', notes: '<h4>Loops</h4><p>for, while.</p><div class="code-block"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(i)</div>', exercises:[{q:'Loop 5 times?', opts:['for i in range(5)','for i=0 to 4','loop 5'], ans:0}] }
+        }
+      }
+    };
+
+    let currentLang = 'html', currentLesson = 'intro', currentTab = 'notes';
+    function renderSidebar(lang) {
+      const lessons = tutorialData[lang].lessons;
+      const list = document.getElementById('lessonList');
+      document.getElementById('sidebarTitle').textContent = tutorialData[lang].title;
+      let html = '';
+      for (let key in lessons) {
+        html += `<li class="lesson-item ${key === currentLesson ? 'active' : ''}" data-lesson="${key}"><i class="fas fa-code"></i> ${lessons[key].title}</li>`;
+      }
+      list.innerHTML = html;
+      list.querySelectorAll('.lesson-item').forEach(item => item.addEventListener('click', () => { currentLesson = item.dataset.lesson; loadLesson(); renderSidebar(currentLang); }));
+    }
+    function loadLesson() {
+      const lesson = tutorialData[currentLang].lessons[currentLesson];
+      document.getElementById('lessonTitle').textContent = lesson.title;
+      document.getElementById('notesPanel').innerHTML = lesson.notes;
+      renderExercises(lesson.exercises);
+      switchTab(currentTab);
+    }
+    function renderExercises(exercises) {
+      const panel = document.getElementById('exercisesPanel');
+      if (!exercises) { panel.innerHTML = '<p>No exercises yet.</p>'; return; }
+      let html = '';
+      exercises.forEach((ex, idx) => {
+        html += `<div class="question-card"><div class="question-text">${idx+1}. ${ex.q}</div><div class="options">`;
+        ex.opts.forEach((opt, optIdx) => html += `<label class="option"><input type="radio" name="q${idx}" value="${optIdx}"> ${opt}</label>`);
+        html += `</div><button class="submit-answer" data-qidx="${idx}" data-correct="${ex.ans}">Check</button><div class="feedback" id="fb${idx}"></div></div>`;
+      });
+      panel.innerHTML = html;
+      panel.querySelectorAll('.submit-answer').forEach(btn => btn.addEventListener('click', e => {
+        const qIdx = e.target.dataset.qidx, correct = parseInt(e.target.dataset.correct);
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`), fb = document.getElementById(`fb${qIdx}`);
+        if (!selected) { fb.innerHTML = 'Select an answer.'; fb.className='feedback incorrect'; return; }
+        const isCorrect = parseInt(selected.value) === correct;
+        fb.innerHTML = isCorrect ? '✅ Correct!' : `❌ Incorrect. Correct: ${correct+1}`;
+        fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+      }));
+    }
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('notesPanel').style.display = tab === 'notes' ? 'block' : 'none';
+      document.getElementById('exercisesPanel').style.display = tab === 'exercises' ? 'block' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+    }
+    document.querySelectorAll('.lang-tab').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active')); tab.classList.add('active');
+      currentLang = tab.dataset.lang; currentLesson = Object.keys(tutorialData[currentLang].lessons)[0];
+      renderSidebar(currentLang); loadLesson();
+    }));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    renderSidebar('html'); loadLesson();
+  })();
+</script>
+</body>
+</html>
